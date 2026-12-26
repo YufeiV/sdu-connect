@@ -1,0 +1,82 @@
+[package]
+name = "sdu-connect"
+version = "0.1.0"
+edition = "2021"
+default-run = "sdu-connect"
+description = "Rust SDK for Sangfor aTrust Android-compatible authentication and TCP tunnel access"
+license = "MIT"
+repository = "https://example.invalid/sdu-connect"
+
+[lib]
+name = "sdu_connect"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sdu-connect"
+path = "src/bin/sdu-connect.rs"
+
+[[bin]]
+name = "sdu-connect-webview"
+path = "src/webview_bin.rs"
+required-features = ["webview"]
+
+[[bin]]
+name = "aTrustMe"
+path = "src/bin/atrustme.rs"
+required-features = ["gui"]
+
+[features]
+default = []
+webview = ["dep:wry", "dep:tao"]
+gui = [
+    "dep:eframe",
+    "dep:image",
+    "dep:keyring",
+    "dep:qrcode",
+    "dep:rfd",
+    "dep:winreg",
+    "dep:windows-sys",
+]
+tun = ["dep:tun2socks"]
+
+[dependencies]
+aes = "0.8"
+base64 = "0.22"
+bytes = "1"
+cbc = { version = "0.1", features = ["alloc"] }
+cipher = { version = "0.4", features = ["block-padding"] }
+futures-util = "0.3"
+hex = "0.4"
+hmac = "0.12"
+md-5 = "0.10"
+native-tls = "0.2"
+num-bigint = "0.4"
+num-traits = "0.2"
+rand = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["native-tls", "cookies", "json", "gzip", "brotli", "deflate"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+sm3 = "0.5"
+sm4 = "0.5"
+thiserror = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "sync", "time", "signal"] }
+tokio-native-tls = "0.3"
+url = "2"
+wry = { version = "0.58", optional = true }
+tao = { version = "0.38", optional = true }
+eframe = { version = "0.38", optional = true }
+image = { version = "0.25", optional = true, default-features = false, features = ["png"] }
+keyring = { version = "4.2", optional = true }
+qrcode = { version = "0.15", optional = true }
+rfd = { version = "0.18", optional = true }
+winreg = { version = "0.56", optional = true }
+windows-sys = { version = "0.52", optional = true, features = ["Win32_Networking_WinInet", "Win32_Foundation"] }
+tun2socks = { path = "third_party/tun2socks-0.1.12", optional = true }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
